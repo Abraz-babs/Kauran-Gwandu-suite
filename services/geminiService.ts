@@ -155,10 +155,13 @@ export const fetchHashtagSentimentTrends = async (): Promise<any[]> => {
   try {
     const top3Tags = HASHTAGS.slice(0, 3).map(h => h.tag);
     const prompt = `
-      Generate a realistic 6-month sentiment history for the following top 3 hashtags in Kebbi State political discourse:
+      Perform a Google Search for the following hashtags related to Kebbi State politics:
       1. ${top3Tags[0]}
       2. ${top3Tags[1]}
       3. ${top3Tags[2]}
+
+      Based on the *search results* (recent news, public posts, discussions), generate a 6-month sentiment trend.
+      If specific data is scarce, extrapolate from general political sentiment found in the search.
 
       Provide a JSON array with 6 data points (one per month). 
       Each object must have "month" (Jan, Feb, etc.) and a sentiment score (0-100) for each of the three hashtags.
@@ -231,13 +234,15 @@ export const fetchAdvancedSentiment = async (): Promise<AdvancedSentimentData> =
 
   try {
     const prompt = `
-            Perform a granular sentiment analysis of social media discourse regarding Kebbi State Government.
-            Break down the emotional tone (Joy, Anger, Fear, Trust, Sadness) based on current events (Security in Zuru, Rice farming in Gwandu).
-            Also analyze sentiment by key topics.
+            Use Google Search to find current discussions, news, and social sentiment regarding "Kebbi State Government", "Governor Nasir Idris", and "Zuru Security".
+            
+            Based on these *real-world search results*, perform a sentiment analysis.
+            Break down the emotional tone (Joy, Anger, Fear, Trust, Sadness).
+            Also analyze sentiment by key topics found in the search.
             
             Return JSON with:
             - emotions: object with keys joy, anger, fear, trust, sadness (0-100 values)
-            - topics: array of objects { topic, sentiment (0-100), mentions (approx volume) }
+            - topics: array of objects { topic, sentiment (0-100), mentions (estimated volume based on search result density) }
         `;
 
     const response = await ai.models.generateContent({
